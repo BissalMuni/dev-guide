@@ -1,0 +1,60 @@
+/* 단계별 박스 — 둥근 테두리로 1), 2), 3) 등을 시각적으로 구분 */
+.step-box {
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 12px;
+	padding: 1rem 1.25rem;
+	margin: 1.25rem 0;
+	background: var(--sl-color-gray-7, transparent);
+}
+
+.step-box > :first-child {
+	margin-top: 0;
+}
+
+.step-box > :last-child {
+	margin-bottom: 0;
+}
+
+/* 어두운 테마 대응 */
+:root[data-theme='dark'] .step-box {
+	background: var(--sl-color-gray-6);
+	border-color: var(--sl-color-gray-5);
+}
+
+/* 강조용 — 글자 색이 계속 변하는 애니메이션 */
+@keyframes rainbow-cycle {
+	0%   { color: #ef4444; } /* red */
+	16%  { color: #f97316; } /* orange */
+	33%  { color: #eab308; } /* yellow */
+	50%  { color: #22c55e; } /* green */
+	66%  { color: #3b82f6; } /* blue */
+	83%  { color: #8b5cf6; } /* violet */
+	100% { color: #ef4444; } /* back to red */
+}
+
+.rainbow-text {
+	animation: rainbow-cycle 12s linear infinite;
+	font-weight: 700;
+}
+
+/* 초강조 — 큰 무지개 박스 (페이지 핵심 메시지용) */
+.mega-emphasis {
+	display: block;
+	font-size: 1.6rem;
+	font-weight: 900;
+	text-align: center;
+	padding: 1.25rem 1rem;
+	margin: 1.5rem 0;
+	border-radius: 14px;
+	border: 2px dashed currentColor;
+	animation: rainbow-cycle 12s linear infinite;
+	line-height: 1.4;
+}
+
+/* 모션을 줄이는 사용자 환경 배려 */
+@media (prefers-reduced-motion: reduce) {
+	.rainbow-text {
+		animation: none;
+		color: var(--sl-color-accent);
+	}
+}

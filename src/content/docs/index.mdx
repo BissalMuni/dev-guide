@@ -1,0 +1,77 @@
+---
+title: 바이브 코딩 가이드
+description: 코드편집기 → 코드저장소 → 코드배포. 3단계로 끝나는 웹 만들기.
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## 웹사이트 만드는 건 결국 **3단계**입니다
+
+바이브 코딩 시대의 개발은 어렵지 않습니다. 어떤 툴을 쓰느냐만 알면 됩니다.
+
+<CardGrid>
+	<LinkCard
+		title="1️⃣  코드편집기"
+		description="AI와 함께 코드를 쓰는 곳. Cursor · Claude Code · Antigravity."
+		href="/beginner/editor/"
+	/>
+	<LinkCard
+		title="2️⃣  코드저장소"
+		description="코드를 안전하게 보관·공유하는 곳. Git + GitHub."
+		href="/beginner/version-control/"
+	/>
+	<LinkCard
+		title="3️⃣  코드배포"
+		description="인터넷에 띄우고 주소를 붙이는 곳. Vercel · Cloudflare · 가비아."
+		href="/beginner/deploy/"
+	/>
+</CardGrid>
+
+---
+
+## 전체 흐름
+
+```
+[코드편집기]                  [코드저장소]                [코드배포]
+Cursor / Claude Code   →   Git + GitHub          →    Vercel / Netlify
+Antigravity / Copilot       (push로 백업·공유)         + Cloudflare(DNS)
+   ↓ AI와 코드 작성              ↓ git push                 ↓ 자동 배포
+                                                       🌐 mysite.com
+```
+
+이 3단계만 거치면 **랜딩페이지·포트폴리오·정적 블로그·도구 사이트**까지 인터넷에 띄울 수 있습니다.
+
+---
+
+## 더 만들고 싶어지면 — 중급
+
+3단계로는 부족한 순간이 옵니다.
+
+> "로그인을 넣고 싶다", "내가 쓴 글을 저장하고 싶다", "프로덕션 에러를 알고 싶다"
+
+이때 **사용자 데이터를 다루는 도구**를 추가합니다.
+
+<CardGrid>
+	<Card title="🔵 백엔드 / DB" icon="setting">
+		Supabase · Firebase · Neon · Convex — 인증·DB·스토리지를 즉시 사용.
+		[자세히 보기 →](/intermediate/backend/)
+	</Card>
+	<Card title="🔵 모니터링 / 로그" icon="information">
+		Sentry · Vercel Analytics · Logflare — 에러·성능·트래픽 추적.
+		[자세히 보기 →](/intermediate/monitoring/)
+	</Card>
+</CardGrid>
+
+---
+
+## 추천 무료 스타터 조합
+
+```
+Cursor  →  GitHub  →  Vercel  +  Cloudflare(DNS)
+   에디터       저장소         배포        도메인
+```
+
+- **에디터**: 한국어 자료 많은 Cursor가 무난. 최신 원하면 Antigravity, 완전 무료면 VS Code + Cline.
+- **저장소**: GitHub 무료 플랜이면 무제한 공개·비공개 레포 OK.
+- **배포**: `git push` 한 번이면 끝나는 Vercel.
+- **도메인**: `.com`은 Cloudflare 원가, `.co.kr`은 가비아 → Cloudflare DNS 위임.
